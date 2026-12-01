@@ -1,0 +1,231 @@
+﻿База;Query ID;Тип;Вызовы;Строки;Накоплено с;Среднее мс;Чтения блоков;Попадания в буфер;Временные блоки записи;Чтение мс;Запись мс;SQL
+adv_catalog;6808898191049969477;Прикладной;732632;8877776;64,056;0,0874;0;4143915;0;0,00;0,00;select productatt0_.attribute_id as attribut3_8_0_, productatt0_.product_id as product_2_8_0_, productatt0_.attribute_id as attribut3_8_1_, productatt0_.product_id as product_2_8_1_, productatt0_.attributeValue as attribut1_8_1_, product1_.product_id as product_1_7_2_, product1_.active as active2_7_2_, product1_.category_id as category8_7_2_, product1_.description as descript3_7_2_, product1_.managed_image_id as managed_4_7_2_, product1_.price as price5_7_2_, product1_.product_name as product_6_7_2_, product1_.productStatus as productS7_7_2_, category2_.CATEGORY_ID as CATEGORY1_1_3_, category2_.category_name as category2_1_3_, category2_.managed_image_id as managed_3_1_3_ from PRODUCT_ATTRIBUTES productatt0_ inner join PRODUCT product1_ on productatt0_.product_id=product1_.product_id left outer join CATEGORY category2_ on product1_.category_id=category2_.CATEGORY_ID where productatt0_.attribute_id=$1
+adv_catalog;5168526496898765002;Прикладной;1307299;7920563;54,864;0,0420;0;3990567;0;0,00;0,00;select productatt0_.product_id as product_2_8_0_, productatt0_.attribute_id as attribut3_8_0_, productatt0_.attribute_id as attribut3_8_1_, productatt0_.product_id as product_2_8_1_, productatt0_.attributeValue as attribut1_8_1_, attribute1_.attribute_id as attribut1_0_2_, attribute1_.NAME as NAME2_0_2_ from PRODUCT_ATTRIBUTES productatt0_ inner join ATTRIBUTE attribute1_ on productatt0_.attribute_id=attribute1_.attribute_id where productatt0_.product_id=$1
+adv_catalog;5398152550266579556;Прикладной;23218;7904572;53,050;2,2849;0;2160788;0;0,00;0,00;select category0_.CATEGORY_ID as CATEGORY1_1_0_, category0_.category_name as category2_1_0_, category0_.managed_image_id as managed_3_1_0_, products1_.category_id as category8_7_1_, products1_.product_id as product_1_7_1_, products1_.product_id as product_1_7_2_, products1_.active as active2_7_2_, products1_.category_id as category8_7_2_, products1_.description as descript3_7_2_, products1_.managed_image_id as managed_4_7_2_, products1_.price as price5_7_2_, products1_.product_name as product_6_7_2_, products1_.productStatus as productS7_7_2_, colors2_.product_id as product_5_3_3_, colors2_.id as id1_3_3_, colors2_.id as id1_3_4_, colors2_.code as code2_3_4_, colors2_.inStock as inStock3_3_4_, colors2_.name as name4_3_4_, colors2_.product_id as product_5_3_4_, images3_.product_id as product_3_5_5_, images3_.Id as Id1_5_5_, images3_.Id as Id1_5_6_, images3_.imageUrl as imageUrl2_5_6_, images3_.product_id as product_3_5_6_, productatt4_.product_id as product_2_8_7_, productatt4_.attribute_id as attribut3_8_7_, productatt4_.attribute_id as attribut3_8_8_, productatt4_.product_id as product_2_8_8_, productatt4_.attributeValue as attribut1_8_8_, attribute5_.attribute_id as attribut1_0_9_, attribute5_.NAME as NAME2_0_9_ from CATEGORY category0_ left outer join PRODUCT products1_ on category0_.CATEGORY_ID=products1_.category_id left outer join ColorAttribute colors2_ on products1_.product_id=colors2_.product_id left outer join ImageAttribute images3_ on products1_.product_id=images3_.product_id left outer join PRODUCT_ATTRIBUTES productatt4_ on products1_.product_id=productatt4_.product_id left outer join ATTRIBUTE attribute5_ on productatt4_.attribute_id=attribute5_.attribute_id where category0_.CATEGORY_ID=$1
+adv_catalog;5036012533033754836;Прикладной;1307299;3345052;23,336;0,0179;0;1307299;0;0,00;0,00;select colors0_.product_id as product_5_3_0_, colors0_.id as id1_3_0_, colors0_.id as id1_3_1_, colors0_.code as code2_3_1_, colors0_.inStock as inStock3_3_1_, colors0_.name as name4_3_1_, colors0_.product_id as product_5_3_1_ from ColorAttribute colors0_ where colors0_.product_id=$1
+adv_catalog;-5396119408194720168;Прикладной;1307299;3768176;23,148;0,0177;0;1307299;0;0,00;0,00;select images0_.product_id as product_3_5_0_, images0_.Id as Id1_5_0_, images0_.Id as Id1_5_1_, images0_.imageUrl as imageUrl2_5_1_, images0_.product_id as product_3_5_1_ from ImageAttribute images0_ where images0_.product_id=$1
+adv_order;-2728246612579425790;Служебный / мониторинг;921;921;9,610;10,4344;0;8289;0;0,00;0,00;"SELECT json_build_object(
+          $1,(SELECT coalesce(json_agg(t),$2::json) FROM
+            (SELECT pid,datname,state,wait_event_type,wait_event,xact_start,query_start,
+              pg_blocking_pids(pid) AS blocked_by FROM pg_stat_activity
+             WHERE datname IN ($3,$4,$5)) t),
+          $6,(SELECT coalesce(json_agg(t),$7::json) FROM
+            (SELECT pid,locktype,database,relation,mode,granted,transactionid::text,
+              virtualtransaction FROM pg_locks WHERE pid IN
+              (SELECT pid FROM pg_stat_activity WHERE datname IN ($8,$9,$10))) t),
+          $11,(SELECT coalesce(json_agg(t),$12::json) FROM
+            (SELECT datname,numbackends,xact_commit,xact_rollback,blks_read,blks_hit,
+              tup_returned,tup_fetched,tup_inserted,tup_updated,tup_deleted,temp_files,
+              temp_bytes,deadlocks,blk_read_time,blk_write_time FROM pg_stat_database
+             WHERE datname IN ($13,$14,$15)) t))"
+adv_order;3608558461747943073;Служебный / мониторинг;1507;1507;6,989;4,6376;0;0;0;0,00;0,00;"SELECT *,
+				extract($1 from now() - last_archived_time) AS last_archive_age
+			FROM pg_stat_archiver"
+adv_order;-5077502467109897818;Служебный / мониторинг;1507;10549;6,672;4,4276;0;1507;0;0,00;0,00;SELECT * FROM pg_stat_database_conflicts
+adv_order;4855239991898751293;Служебный / мониторинг;10549;10549;6,635;0,6290;0;39182;0;0,00;0,00;SELECT pg_database_size($1)
+adv_catalog;-2741663446391518311;Прикладной;192262;1307299;5,739;0,0298;0;384524;0;0,00;0,00;select products0_.category_id as category8_7_0_, products0_.product_id as product_1_7_0_, products0_.product_id as product_1_7_1_, products0_.active as active2_7_1_, products0_.category_id as category8_7_1_, products0_.description as descript3_7_1_, products0_.managed_image_id as managed_4_7_1_, products0_.price as price5_7_1_, products0_.product_name as product_6_7_1_, products0_.productStatus as productS7_7_1_ from PRODUCT products0_ where products0_.category_id=$1
+adv_catalog;-4780828499944878464;Прикладной;19453;19453;2,378;0,1223;0;97265;0;0,00;0,00;select product0_.product_id as product_1_7_, product0_.active as active2_7_, product0_.category_id as category8_7_, product0_.description as descript3_7_, product0_.managed_image_id as managed_4_7_, product0_.price as price5_7_, product0_.product_name as product_6_7_, product0_.productStatus as productS7_7_ from PRODUCT product0_ where upper(product0_.active)=$1 and product_id=$2
+adv_catalog;-6125683794421088918;Служебный / мониторинг;144947;0;2,109;0,0146;0;0;0;0,00;0,00;SET application_name = 'PostgreSQL JDBC Driver'
+adv_order;8352341110917240162;Служебный / мониторинг;1507;1507;1,856;1,2316;0;0;0;0,00;0,00;"SELECT
+		checkpoints_timed
+		,checkpoints_req
+		,checkpoint_write_time
+		,checkpoint_sync_time
+		,buffers_checkpoint
+		,buffers_clean
+		,maxwritten_clean
+		,buffers_backend
+		,buffers_backend_fsync
+		,buffers_alloc
+		,stats_reset
+	FROM pg_stat_bgwriter"
+adv_catalog;5125610066150999022;Служебный / мониторинг;144947;0;1,841;0,0127;0;0;0;0,00;0,00;SET extra_float_digits = 3
+adv_catalog;-863555672278583784;Прикладной;11445;77739;1,755;0,1533;0;57225;0;0,00;0,00;select product0_.product_id as product_1_7_, product0_.active as active2_7_, product0_.category_id as category8_7_, product0_.description as descript3_7_, product0_.managed_image_id as managed_4_7_, product0_.price as price5_7_, product0_.product_name as product_6_7_, product0_.productStatus as productS7_7_ from PRODUCT product0_ where upper(product0_.active)=$2 and upper(product0_.productStatus)<>$3 and product0_.category_id=$1 order by product0_.product_name
+adv_order;8101761112337040169;Служебный / мониторинг;1507;327019;1,601;1,0624;0;0;0;0,00;0,00;SELECT name, setting, COALESCE(unit, $1), short_desc, vartype FROM pg_settings WHERE vartype IN ($2, $3, $4) AND name != $5
+adv_order;-6778308247557046457;Служебный / мониторинг;1507;277288;1,554;1,0309;0;1507;0;0,00;0,00;SELECT d.datname, s.queryid::text AS queryid, s.calls::float AS calls, s.total_time::float AS total_time_ms, s.rows::float AS rows FROM pg_stat_statements s JOIN pg_database d ON d.oid=s.dbid WHERE d.datname IN ($1,$2,$3) AND s.calls>$4
+adv_order;4635305080900121016;Служебный / мониторинг;1507;7535;1,195;0,7929;0;238106;0;0,00;0,00;"SELECT
+		current_database() datname,
+		schemaname,
+		relname,
+		seq_scan,
+		seq_tup_read,
+		idx_scan,
+		idx_tup_fetch,
+		n_tup_ins,
+		n_tup_upd,
+		n_tup_del,
+		n_tup_hot_upd,
+		n_live_tup,
+		n_dead_tup,
+		n_mod_since_analyze,
+		COALESCE(last_vacuum, $1) as last_vacuum,
+		COALESCE(last_autovacuum, $2) as last_autovacuum,
+		COALESCE(last_analyze, $3) as last_analyze,
+		COALESCE(last_autoanalyze, $4) as last_autoanalyze,
+		vacuum_count,
+		autovacuum_count,
+		analyze_count,
+		autoanalyze_count,
+		pg_total_relation_size(relid) as total_size
+	FROM
+		pg_stat_user_tables"
+adv_order;6434618815579285313;Служебный / мониторинг;1507;94941;1,167;0,7746;0;6028;0;0,00;0,00;"SELECT 
+		  pg_database.datname as datname,
+		  tmp.mode as mode,
+		  COALESCE(count, $1) as count 
+		FROM 
+		  (
+		    VALUES 
+		      ($2), 
+		      ($3), 
+		      ($4), 
+		      ($5), 
+		      ($6), 
+		      ($7), 
+		      ($8), 
+		      ($9), 
+		      ($10)
+		  ) AS tmp(mode)
+		  CROSS JOIN pg_database 
+		  LEFT JOIN (
+		    SELECT 
+		      database, 
+		      lower(mode) AS mode, 
+		      count(*) AS count 
+		    FROM 
+		      pg_locks 
+		    WHERE 
+		      database IS NOT NULL 
+		    GROUP BY 
+		      database, 
+		      lower(mode)
+		  ) AS tmp2 ON tmp.mode = tmp2.mode 
+		  and pg_database.oid = tmp2.database 
+		ORDER BY 
+		  1"
+adv_order;-4572563412917220428;Служебный / мониторинг;1507;7535;0,928;0,6157;0;49731;0;0,00;0,00;"SELECT
+		current_database() datname,
+		schemaname,
+		relname,
+		heap_blks_read,
+		heap_blks_hit,
+		idx_blks_read,
+		idx_blks_hit,
+		toast_blks_read,
+		toast_blks_hit,
+		tidx_blks_read,
+		tidx_blks_hit
+	FROM pg_statio_user_tables"
+adv_order;4120122669314796258;Служебный / мониторинг;1507;3128;0,738;0,4897;0;0;0;0,00;0,00;SELECT mode, granted::text AS granted, count(*)::float AS count FROM pg_locks GROUP BY mode, granted
+adv_order;1087289585964552152;Служебный / мониторинг;1507;10549;0,687;0,4561;0;1507;0;0,00;0,00;"SELECT
+			datid
+			,datname
+			,numbackends
+			,xact_commit
+			,xact_rollback
+			,blks_read
+			,blks_hit
+			,tup_returned
+			,tup_fetched
+			,tup_inserted
+			,tup_updated
+			,tup_deleted
+			,conflicts
+			,temp_files
+			,temp_bytes
+			,deadlocks
+			,blk_read_time
+			,blk_write_time
+			,stats_reset
+		FROM pg_stat_database"
+adv_order;-4219334646912432388;Прикладной;17160;10296;0,641;0,0373;0;69356;0;0,00;0,00;select shoppingca0_.color_id as color_id1_2_, shoppingca0_.product_id as product_2_2_, shoppingca0_.user_id as user_id3_2_, shoppingca0_.has_warranty as has_warr4_2_, shoppingca0_.last_update_timestamp as last_upd5_2_, shoppingca0_.quantity as quantity6_2_ from shopping_cart shoppingca0_ where user_id=$1 order by shoppingca0_.last_update_timestamp DESC
+adv_catalog;3767880242697269997;Прикладной;11445;11445;0,532;0,0465;0;57225;0;0,00;0,00;select category0_.CATEGORY_ID as CATEGORY1_1_, category0_.category_name as category2_1_, category0_.managed_image_id as managed_3_1_ from CATEGORY category0_ where category0_.CATEGORY_ID=$1
+adv_account;-6125683794421088918;Служебный / мониторинг;31250;0;0,437;0,0140;0;0;0;0,00;0,00;SET application_name = 'PostgreSQL JDBC Driver'
+adv_order;255164039122554398;Прикладной;2288;3249;0,412;0,1802;0;74366;0;0,00;0,00;select orderlines0_.order_number as order_nu1_1_, orderlines0_.product_color_code as product_2_1_, orderlines0_.product_id as product_3_1_, orderlines0_.user_id as user_id4_1_, orderlines0_.has_warranty as has_warr5_1_, orderlines0_.price_per_item as price_pe6_1_, orderlines0_.product_color_name as product_7_1_, orderlines0_.product_image_url as product_8_1_, orderlines0_.product_name as product_9_1_, orderlines0_.quantity as quantit10_1_, orderlines0_.warranty_number as warrant11_1_ from order_lines orderlines0_ where user_id=$1 order by orderlines0_.order_number ASC, orderlines0_.product_name ASC, orderlines0_.product_color_name ASC
+adv_account;5125610066150999022;Служебный / мониторинг;31250;0;0,411;0,0131;0;0;0;0,00;0,00;SET extra_float_digits = 3
+adv_order;-2807455006850409240;Прикладной;3432;3432;0,375;0,1093;4;16693;0;0,00;0,00;insert into shopping_cart (has_warranty, last_update_timestamp, quantity, color_id, product_id, user_id) values ($1, $2, $3, $4, $5, $6)
+adv_order;-6125683794421088918;Служебный / мониторинг;24985;0;0,355;0,0142;0;0;0;0,00;0,00;SET application_name = 'PostgreSQL JDBC Driver'
+adv_order;5125610066150999022;Служебный / мониторинг;24985;0;0,317;0,0127;0;0;0;0,00;0,00;SET extra_float_digits = 3
+adv_order;1738956695517021537;Служебный / мониторинг;1507;63316;0,273;0,1814;0;4521;0;0,00;0,00;"SELECT
+				pg_database.datname,
+				tmp.state,
+				tmp2.usename,
+				tmp2.application_name,
+				COALESCE(count,$1) as count,
+				COALESCE(max_tx_duration,$2) as max_tx_duration
+			FROM
+				(
+				  VALUES ($3),
+				  		 ($4),
+				  		 ($5),
+				  		 ($6),
+				  		 ($7),
+				  		 ($8)
+				) AS tmp(state) CROSS JOIN pg_database
+			LEFT JOIN
+			(
+				SELECT
+					datname,
+					state,
+					usename,
+					application_name,
+					count(*) AS count,
+					MAX(EXTRACT($9 FROM now() - xact_start))::float AS max_tx_duration
+				FROM pg_stat_activity GROUP BY datname,state,usename,application_name) AS tmp2
+				ON tmp.state = tmp2.state AND pg_database.datname = tmp2.datname"
+adv_catalog;975709910305043715;Прикладной;753;25602;0,270;0,3584;0;3765;0;0,00;0,00;select product0_.product_id as product_1_7_, product0_.active as active2_7_, product0_.category_id as category8_7_, product0_.description as descript3_7_, product0_.managed_image_id as managed_4_7_, product0_.price as price5_7_, product0_.product_name as product_6_7_, product0_.productStatus as productS7_7_ from PRODUCT product0_ where upper(product0_.active)=$1 order by product0_.product_name
+adv_catalog;-1580618084827384622;Прикладной;11445;57225;0,261;0,0228;0;11445;0;0,00;0,00;select deal0_.ID as ID1_4_, deal0_.dateFrom as dateFrom2_4_, deal0_.dateTo as dateTo3_4_, deal0_.DEAL_TYPE as DEAL_TYP4_4_, deal0_.description as descript5_4_, deal0_.discount as discount6_4_, deal0_.managedImageId as managedI7_4_, deal0_.product_id as product11_4_, deal0_.promotionHeader as promotio8_4_, deal0_.promotionSubHeader as promotio9_4_, deal0_.staringPrice as staring10_4_ from DEALS deal0_
+adv_catalog;1812867256466688153;Прикладной;11445;57225;0,179;0,0157;0;11445;0;0,00;0,00;select category0_.CATEGORY_ID as CATEGORY1_1_, category0_.category_name as category2_1_, category0_.managed_image_id as managed_3_1_ from CATEGORY category0_ limit $1
+adv_order;5375300266265029181;Служебный / мониторинг;1507;1519;0,174;0,1157;0;2727;0;0,00;0,00;SELECT COALESCE(wait_event_type,$1) AS type, COALESCE(wait_event,$2) AS event, count(*)::float AS sessions FROM pg_stat_activity WHERE datname IN ($3,$4,$5) AND state=$6 GROUP BY 1,2
+adv_catalog;1262626591820294838;Прикладной;6864;6864;0,144;0,0210;0;6864;0;0,00;0,00;SELECT ca.code, ca.name, ca.instock from colorattribute ca where ca.product_id = $1 and ca.code = $2
+adv_order;8832152645247606104;Прикладной;1144;1144;0,137;0,1198;4;5724;0;0,00;0,00;insert into order_header (account_number, amount, card_number, currency, customer_name, customer_phone, cvv_number, expiration_date, number_of_products, order_timestamp, payment_confirmation_number, payment_method, Shipping_address, Shipping_city, shipping_cost, Shipping_country, Shipping_postal_code, Shipping_state, shipping_tracking_number, transaction_date, transaction_type, safe_pay_username, order_number, user_id) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)
+adv_order;868315250964114924;Прикладной;3432;3432;0,136;0,0398;0;7024;0;0,00;0,00;delete from shopping_cart where color_id=$1 and product_id=$2 and user_id=$3
+adv_catalog;1037660974597100321;Прикладной;11445;194565;0,131;0,0115;0;11445;0;0,00;0,00;select attribute0_.attribute_id as attribut1_0_, attribute0_.NAME as NAME2_0_ from ATTRIBUTE attribute0_
+adv_order;-8200315927323404310;Служебный / мониторинг;1507;1507;0,125;0,0829;0;0;0;0,00;0,00;SELECT count(*)::float AS sessions FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid))>$1
+adv_order;751268314161948707;Служебный / мониторинг;1507;0;0,112;0,0746;0;0;0;0,00;0,00;"SELECT *,
+				(case pg_is_in_recovery() when $1 then $2 else pg_current_wal_lsn() end) AS pg_current_wal_lsn,
+				(case pg_is_in_recovery() when $3 then $4 else pg_wal_lsn_diff(pg_current_wal_lsn(), pg_lsn($5))::float end) AS pg_current_wal_lsn_bytes,
+				(case pg_is_in_recovery() when $6 then $7 else pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn)::float end) AS pg_wal_lsn_diff
+			FROM pg_stat_replication"
+adv_order;-4754573791949071157;Служебный / мониторинг;1507;1507;0,105;0,0698;0;0;0;0,00;0,00;"SELECT
+			COUNT(*) AS segments,
+			SUM(size) AS size
+		FROM pg_ls_waldir()
+		WHERE name ~ $1"
+adv_order;-5465727643837378174;Прикладной;3249;3249;0,098;0,0301;0;9819;0;0,00;0,00;select orderheade0_.order_number as order_nu1_0_0_, orderheade0_.user_id as user_id2_0_0_, orderheade0_.account_number as account_3_0_0_, orderheade0_.amount as amount4_0_0_, orderheade0_.card_number as card_num5_0_0_, orderheade0_.currency as currency6_0_0_, orderheade0_.customer_name as customer7_0_0_, orderheade0_.customer_phone as customer8_0_0_, orderheade0_.cvv_number as cvv_numb9_0_0_, orderheade0_.expiration_date as expirat10_0_0_, orderheade0_.number_of_products as number_11_0_0_, orderheade0_.order_timestamp as order_t12_0_0_, orderheade0_.payment_confirmation_number as payment13_0_0_, orderheade0_.payment_method as payment14_0_0_, orderheade0_.Shipping_address as Shippin15_0_0_, orderheade0_.Shipping_city as Shippin16_0_0_, orderheade0_.shipping_cost as shippin17_0_0_, orderheade0_.Shipping_country as Shippin18_0_0_, orderheade0_.Shipping_postal_code as Shippin19_0_0_, orderheade0_.Shipping_state as Shippin20_0_0_, orderheade0_.shipping_tracking_number as shippin21_0_0_, orderheade0_.transaction_date as transac22_0_0_, orderheade0_.transaction_type as transac23_0_0_, orderheade0_.safe_pay_username as safe_pa24_0_0_ from order_header orderheade0_ where orderheade0_.order_number=$1 and orderheade0_.user_id=$2
+adv_order;-7688630331185137093;Прикладной;1144;1144;0,083;0,0725;34;5781;0;0,00;0,00;insert into order_lines (has_warranty, price_per_item, product_color_name, product_image_url, product_name, quantity, warranty_number, order_number, product_color_code, product_id, user_id) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+adv_catalog;3694949039461716331;Служебный / мониторинг;49960;0;0,050;0,0010;0;0;0;0,00;0,00;COMMIT
+adv_catalog;2397681704071010949;Служебный / мониторинг;49960;0;0,042;0,0008;0;0;0;0,00;0,00;BEGIN
+adv_order;-7726655771611389793;Прикладной;1144;1144;0,037;0,0323;27;4711;0;0,00;0,00;update order_header set account_number=$1, amount=$2, card_number=$3, currency=$4, customer_name=$5, customer_phone=$6, cvv_number=$7, expiration_date=$8, number_of_products=$9, order_timestamp=$10, payment_confirmation_number=$11, payment_method=$12, Shipping_address=$13, Shipping_city=$14, shipping_cost=$15, Shipping_country=$16, Shipping_postal_code=$17, Shipping_state=$18, shipping_tracking_number=$19, transaction_date=$20, transaction_type=$21, safe_pay_username=$22 where order_number=$23 and user_id=$24
+adv_account;3694949039461716331;Служебный / мониторинг;31250;0;0,034;0,0011;0;0;0;0,00;0,00;COMMIT
+adv_order;6799607071350383091;Прикладной;1144;1144;0,034;0,0293;0;3432;0;0,00;0,00;select orderheade0_.order_number as order_nu1_0_, orderheade0_.user_id as user_id2_0_, orderheade0_.account_number as account_3_0_, orderheade0_.amount as amount4_0_, orderheade0_.card_number as card_num5_0_, orderheade0_.currency as currency6_0_, orderheade0_.customer_name as customer7_0_, orderheade0_.customer_phone as customer8_0_, orderheade0_.cvv_number as cvv_numb9_0_, orderheade0_.expiration_date as expirat10_0_, orderheade0_.number_of_products as number_11_0_, orderheade0_.order_timestamp as order_t12_0_, orderheade0_.payment_confirmation_number as payment13_0_, orderheade0_.payment_method as payment14_0_, orderheade0_.Shipping_address as Shippin15_0_, orderheade0_.Shipping_city as Shippin16_0_, orderheade0_.shipping_cost as shippin17_0_, orderheade0_.Shipping_country as Shippin18_0_, orderheade0_.Shipping_postal_code as Shippin19_0_, orderheade0_.Shipping_state as Shippin20_0_, orderheade0_.shipping_tracking_number as shippin21_0_, orderheade0_.transaction_date as transac22_0_, orderheade0_.transaction_type as transac23_0_, orderheade0_.safe_pay_username as safe_pa24_0_ from order_header orderheade0_ where user_id=$1 and order_number=$2
+adv_order;-4882979923524871597;Служебный / мониторинг;1507;0;0,030;0,0200;0;0;0;0,00;0,00;"SELECT
+		slot_name,
+		CASE WHEN pg_is_in_recovery() THEN 
+		    pg_last_wal_receive_lsn() - $1
+		ELSE 
+		    pg_current_wal_lsn() - $2 
+		END AS current_wal_lsn,
+		COALESCE(confirmed_flush_lsn, $3) - $4,
+		active
+	FROM pg_replication_slots"
+adv_order;2970500937162639027;Прикладной;3014;3014;0,027;0,0091;0;0;0;0,00;0,00;SELECT version()
+adv_account;2397681704071010949;Служебный / мониторинг;31250;0;0,026;0,0008;0;0;0;0,00;0,00;BEGIN
+adv_order;3694949039461716331;Служебный / мониторинг;18304;0;0,018;0,0010;0;0;0;0,00;0,00;COMMIT
+adv_order;1218423029639223684;Служебный / мониторинг;1507;10549;0,016;0,0106;0;1507;0;0,00;0,00;SELECT pg_database.datname FROM pg_database
+adv_order;2397681704071010949;Служебный / мониторинг;18304;0;0,016;0,0009;0;0;0;0,00;0,00;BEGIN
+adv_order;8086110301778117221;Служебный / мониторинг;1507;1507;0,014;0,0094;0;0;0;0,00;0,00;"SELECT
+	CASE
+		WHEN NOT pg_is_in_recovery() THEN $1
+                WHEN pg_last_wal_receive_lsn () = pg_last_wal_replay_lsn () THEN $2
+		ELSE GREATEST ($3, EXTRACT($4 FROM (now() - pg_last_xact_replay_timestamp())))
+	END AS lag,
+	CASE
+		WHEN pg_is_in_recovery() THEN $5
+		ELSE $6
+	END as is_replica"
+adv_order;8467395861240366053;Служебный / мониторинг;1507;0;0,013;0,0084;0;0;0;0,00;0,00;"SELECT slot_name, database, active, pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)
+			FROM pg_replication_slots"
+adv_order;6325254898473376506;Служебный / мониторинг;1;1;0,002;2,4497;0;3;0;0,00;0,00;SELECT coalesce(json_agg(s),$1::json) FROM (SELECT queryid,calls,total_time,rows,shared_blks_hit,shared_blks_read,shared_blks_dirtied,shared_blks_written,temp_blks_read,temp_blks_written,blk_read_time,blk_write_time,query FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND query NOT ILIKE $2 AND query NOT ILIKE $3 AND query NOT ILIKE $4) s
+adv_catalog;-2030382022860960731;Служебный / мониторинг;1;1;0,002;2,1862;0;4;0;0,00;0,00;SELECT coalesce(json_agg(s),$1::json) FROM (SELECT queryid,calls,total_time,rows,shared_blks_hit,shared_blks_read,shared_blks_dirtied,shared_blks_written,temp_blks_read,temp_blks_written,blk_read_time,blk_write_time,query FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND query NOT ILIKE $2 AND query NOT ILIKE $3 AND query NOT ILIKE $4) s
+adv_account;-5908830709534166703;Служебный / мониторинг;1;1;0,002;2,0332;0;3;0;0,00;0,00;SELECT coalesce(json_agg(s),$1::json) FROM (SELECT queryid,calls,total_time,rows,shared_blks_hit,shared_blks_read,shared_blks_dirtied,shared_blks_written,temp_blks_read,temp_blks_written,blk_read_time,blk_write_time,query FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) AND query NOT ILIKE $2 AND query NOT ILIKE $3 AND query NOT ILIKE $4) s

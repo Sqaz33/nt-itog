@@ -1,0 +1,25 @@
+{
+  "mode": "capacity",
+  "profile": {
+    "rate": "60",
+    "stepRate": "16",
+    "rampSeconds": "60",
+    "stepSeconds": "360",
+    "ceiling": "3840"
+  },
+  "target": "192.168.0.213",
+  "port": 18080,
+  "accountPort": 18081,
+  "latencyMs": {
+    "UC01": 2000,
+    "UC02": 3000,
+    "UC03": 5000
+  },
+  "errorRateMax": 0.01,
+  "weights": {
+    "UC01": 0.7,
+    "UC02": 0.2,
+    "UC03": 0.1
+  },
+  "assessment": "business transactions, active time; errors included"
+}

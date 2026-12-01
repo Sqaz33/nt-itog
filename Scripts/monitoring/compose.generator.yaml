@@ -1,0 +1,6 @@
+# Генератор и Grafana на ПК; объект нагрузки — ноутбук.
+services:
+  prometheus:
+    networks: !override [default]
+    volumes:
+      - ./prometheus.laptop.yml:/etc/prometheus/prometheus.yml:ro

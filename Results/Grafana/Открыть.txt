@@ -1,0 +1,13 @@
+Дашборд Grafana для завершённого прогона AOS
+
+Открыть существующую Grafana за время прогона:
+http://localhost:3002/d/aos-load-test?from=1796124394968&to=1796132038992&timezone=browser
+
+Перенос: Dashboards → New → Import → выбрать dashboard.json.
+Источник Prometheus: uid aos-prometheus. В Docker его адрес http://prometheus:9090;
+при доступе с этого ПК — http://localhost:9091. Настройки provisioning приложены.
+В JSON закреплён период 01.12.2026 14:26:34–16:33:58 МСК, автообновление выключено.
+
+Дашборд содержит панели и запросы. Для просмотра истории в Grafana нужны
+сохранённые данные Prometheus за этот период (текущее хранение — 7 дней).
+Постоянные PNG и выгрузки метрик сохранены в Results/Графики и Results/Данные.

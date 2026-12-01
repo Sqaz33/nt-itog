@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testResults version="1.2">
+<httpSample t="35" it="0" lt="35" ct="0" ts="1796125954930" s="false" lb="Сумма | GET order history" rc="200" rm="" tn="_UC03_Покупка 3-9840" dt="text" by="567" sby="461" ng="5" na="18">
+  <assertionResult>
+    <name>HTTP 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Assertion failed! See log file (debug level, only).</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())</failureMessage>
+  </assertionResult>
+</httpSample>
+<sample t="147" it="0" lt="134" ct="0" ts="1796125954830" s="false" lb="_UC03_06_ПроверитьЗаказ" rc="" rm="Number of samples in transaction : 2, number of failing samples : 1" tn="_UC03_Покупка 3-9840" dt="" by="1825" sby="906" ng="5" na="18"/>
+<sample t="1152" it="20215" lt="1136" ct="7" ts="1796125933610" s="false" lb="_UC03_Покупка" rc="" rm="Number of samples in transaction : 15, number of failing samples : 1" tn="_UC03_Покупка 3-9840" dt="" by="36785" sby="5295" ng="5" na="18"/>
+<httpSample t="27" it="0" lt="27" ct="0" ts="1796126583691" s="false" lb="Сумма | GET order history" rc="200" rm="" tn="_UC03_Покупка 3-13890" dt="text" by="567" sby="461" ng="6" na="24">
+  <assertionResult>
+    <name>HTTP 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Assertion failed! See log file (debug level, only).</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())</failureMessage>
+  </assertionResult>
+</httpSample>
+<sample t="105" it="1" lt="98" ct="0" ts="1796126583617" s="false" lb="_UC03_06_ПроверитьЗаказ" rc="" rm="Number of samples in transaction : 2, number of failing samples : 1" tn="_UC03_Покупка 3-13890" dt="" by="1807" sby="906" ng="6" na="24"/>
+<sample t="1056" it="16244" lt="1047" ct="5" ts="1796126566423" s="false" lb="_UC03_Покупка" rc="" rm="Number of samples in transaction : 15, number of failing samples : 1" tn="_UC03_Покупка 3-13890" dt="" by="36832" sby="5295" ng="6" na="24"/>
+<httpSample t="14" it="0" lt="13" ct="0" ts="1796127296011" s="false" lb="Сумма | GET order history" rc="200" rm="" tn="_UC03_Покупка 3-18421" dt="text" by="566" sby="461" ng="4" na="14">
+  <assertionResult>
+    <name>HTTP 200</name>
+    <failure>false</failure>
+    <error>false</error>
+  </assertionResult>
+  <assertionResult>
+    <name>Assertion failed! See log file (debug level, only).</name>
+    <failure>true</failure>
+    <error>false</error>
+    <failureMessage>java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())</failureMessage>
+  </assertionResult>
+</httpSample>
+<sample t="42" it="1" lt="39" ct="0" ts="1796127295984" s="false" lb="_UC03_06_ПроверитьЗаказ" rc="" rm="Number of samples in transaction : 2, number of failing samples : 1" tn="_UC03_Покупка 3-18421" dt="" by="1539" sby="906" ng="4" na="14"/>
+<sample t="785" it="20850" lt="781" ct="7" ts="1796127274391" s="false" lb="_UC03_Покупка" rc="" rm="Number of samples in transaction : 15, number of failing samples : 1" tn="_UC03_Покупка 3-18421" dt="" by="29338" sby="5297" ng="4" na="14"/>
+<sample t="7" it="0" lt="0" ct="0" ts="1796129550819" s="false" lb="Начать итерацию" rc="500" rm="javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json" tn="_UC01_ПросмотрТоваров 1-230925" dt="text" by="0" sby="0" ng="8" na="14"/>
+<sample t="4" it="0" lt="0" ct="0" ts="1796129717179" s="false" lb="Начать итерацию" rc="500" rm="javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json" tn="_UC01_ПросмотрТоваров 1-238378" dt="text" by="0" sby="0" ng="9" na="14"/>
+<sample t="3" it="0" lt="0" ct="0" ts="1796130636754" s="false" lb="Начать итерацию" rc="500" rm="javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json" tn="_UC01_ПросмотрТоваров 1-279575" dt="text" by="0" sby="0" ng="8" na="12"/>
+
+</testResults>

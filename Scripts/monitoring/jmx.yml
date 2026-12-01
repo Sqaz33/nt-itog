@@ -1,0 +1,20 @@
+startDelaySeconds: 0
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+rules:
+  - pattern: 'Catalina<type=ThreadPool, name="?([^">]+)"?><>currentThreadsBusy'
+    name: aos_tomcat_threads_busy
+    labels: {connector: '$1'}
+    type: GAUGE
+  - pattern: 'Catalina<type=ThreadPool, name="?([^">]+)"?><>currentThreadCount'
+    name: aos_tomcat_threads_current
+    labels: {connector: '$1'}
+    type: GAUGE
+  - pattern: 'Catalina<type=ThreadPool, name="?([^">]+)"?><>maxThreads'
+    name: aos_tomcat_threads_max
+    labels: {connector: '$1'}
+    type: GAUGE
+  - pattern: 'Catalina<type=GlobalRequestProcessor, name="?([^">]+)"?><>(requestCount|errorCount|processingTime|bytesReceived|bytesSent)'
+    name: aos_tomcat_$2_total
+    labels: {connector: '$1'}
+    type: COUNTER

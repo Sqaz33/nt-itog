@@ -1,0 +1,46 @@
+name: aos-debug
+x-app: &app
+  env_file: [.env]
+  restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: 20m, max-file: '3'}}
+  volumes:
+    - ../monitoring/tools/jmx_prometheus_javaagent-1.0.1.jar:/opt/metrics/jmx.jar:ro
+    - ../monitoring/jmx.yml:/opt/metrics/jmx.yml:ro
+services:
+  postgresql:
+    image: advantageonlineshopping/aos-postgres@sha256:2b9ae85171265d81ee75b28659a992e837cfc539a2fc8b0c19b276c52db10eb1
+    ports: ['127.0.0.1:15433:5432']
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    mem_limit: 768m
+    shm_size: 256m
+    command: ['postgres', '-c', 'shared_preload_libraries=pg_stat_statements', '-c', 'track_io_timing=on', '-c', 'log_lock_waits=on', '-c', 'log_min_duration_statement=500', '-c', 'shared_buffers=128MB']
+    networks:
+      default: {aliases: [aosql]}
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U aos -d aos]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    logging: {driver: json-file, options: {max-size: 20m, max-file: '3'}}
+  tomcat_6:
+    <<: *app
+    image: advantageonlineshopping/aos-main-app@sha256:555530855ceb258ae531154d33f05dd7fa0128cf3bd4fd13c9040bdf63b9c497
+    ports: ['18080:8080', '127.0.0.1:9404:9404']
+    mem_limit: 1536m
+    environment:
+      CATALINA_OPTS: '-Xms256m -Xmx1g -javaagent:/opt/metrics/jmx.jar=9404:/opt/metrics/jmx.yml -Xlog:gc*:file=/usr/local/tomcat/logs/gc.log:time,uptime,level,tags:filecount=3,filesize=10M'
+    depends_on:
+      postgresql: {condition: service_healthy}
+  tomcat_account:
+    <<: *app
+    image: advantageonlineshopping/aos-accountservice@sha256:b084b52cc733ff9d329a606f2cca45c58072c671ca620e2fbd08120fb09afc3c
+    ports: ['18081:8080', '127.0.0.1:9405:9404']
+    mem_limit: 1024m
+    environment:
+      CATALINA_OPTS: '-Xms256m -Xmx512m -javaagent:/opt/metrics/jmx.jar=9404:/opt/metrics/jmx.yml -Xlog:gc*:file=/usr/local/tomcat/logs/gc.log:time,uptime,level,tags:filecount=3,filesize=10M'
+    depends_on:
+      postgresql: {condition: service_healthy}
+volumes:
+  postgres-data:

@@ -1,0 +1,7 @@
+﻿Время МСК;Группа;Семплер;HTTP / код;Поток;Описание
+14:52:34;Приложение / сумма заказа;Сумма | GET order history;200;_UC03_Покупка 3-9840;java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())
+15:03:03;Приложение / сумма заказа;Сумма | GET order history;200;_UC03_Покупка 3-13890;java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())
+15:14:56;Приложение / сумма заказа;Сумма | GET order history;200;_UC03_Покупка 3-18421;java.lang.AssertionError: Wrong goods amount. Expression: (order.orderTotalSum.toString().toBigDecimal().setScale(2, java.math.RoundingMode.HALF_UP) == vars.get(goodsTotal).toBigDecimal())
+15:52:30;Генератор / control.json;Начать итерацию;500;_UC01_ПросмотрТоваров 1-230925;javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json
+15:55:17;Генератор / control.json;Начать итерацию;500;_UC01_ПросмотрТоваров 1-238378;javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json
+16:10:36;Генератор / control.json;Начать итерацию;500;_UC01_ПросмотрТоваров 1-279575;javax.script.ScriptException: groovy.json.JsonException: Unable to process file: D:\nt-itog\Documents\Results\20261201-laptop-full\control.json

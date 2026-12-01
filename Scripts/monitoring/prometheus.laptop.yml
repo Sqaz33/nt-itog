@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+scrape_configs:
+  - job_name: aos-windows
+    static_configs:
+      - targets: ['192.168.0.213:9184']
+        labels: {role: stand}
+      - targets: ['host.docker.internal:9184']
+        labels: {role: generator}
+  - job_name: aos-jvm
+    static_configs:
+      - targets: ['192.168.0.213:9404']
+        labels: {role: main}
+      - targets: ['192.168.0.213:9405']
+        labels: {role: account}
+  - job_name: aos-docker
+    static_configs: [{targets: ['192.168.0.213:9276']}]
+  - job_name: aos-postgres
+    static_configs: [{targets: ['192.168.0.213:9189']}]

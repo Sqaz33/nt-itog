@@ -1,0 +1,6 @@
+# На ноутбуке запускаются только postgres-exporter и telegraf.
+services:
+  postgres-exporter:
+    ports: !override ['9189:9187']
+  telegraf:
+    ports: !override ['9276:9273']

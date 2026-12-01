@@ -1,0 +1,26 @@
+{
+  "collectedAt": "2026-12-01T13:48:39.480114+00:00",
+  "method": "read-only SQL after completed load test",
+  "database": "adv_order",
+  "query": "SELECT json_agg(t) FROM (SELECT table_name FROM information_schema.tables WHERE table_schema='public') t",
+  "data": [
+    {
+      "table_name": "databasechangeloglock"
+    },
+    {
+      "table_name": "databasechangelog"
+    },
+    {
+      "table_name": "order_header"
+    },
+    {
+      "table_name": "order_lines"
+    },
+    {
+      "table_name": "shopping_cart"
+    },
+    {
+      "table_name": "pg_stat_statements"
+    }
+  ]
+}

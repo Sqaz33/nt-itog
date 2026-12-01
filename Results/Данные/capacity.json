@@ -1,0 +1,10 @@
+{
+  "phase": "stability",
+  "rate": 86.8,
+  "maximum": 124.0,
+  "reference": 124.0,
+  "firstFailing": 140.0,
+  "referencePassed": true,
+  "endedAt": 1796126618.0836027,
+  "assessmentSeconds": 120
+}

@@ -1,0 +1,56 @@
+{
+  "collectedAt": "2026-12-01T13:48:38.528057+00:00",
+  "method": "read-only SQL after completed load test",
+  "database": "adv_order",
+  "query": "SELECT coalesce(json_agg(t),'[]') FROM (SELECT h.order_number,h.user_id,h.order_timestamp,round(h.amount::numeric,2) AS header_amount,round(sum(l.price_per_item*l.quantity)::numeric,2) AS lines_amount,round(h.shipping_cost::numeric,2) AS shipping_cost FROM order_header h JOIN order_lines l USING(order_number,user_id) WHERE h.order_timestamp BETWEEN 1796125950000 AND 1796125962000 OR h.order_timestamp BETWEEN 1796126580000 AND 1796126591000 OR h.order_timestamp BETWEEN 1796127291000 AND 1796127303000 GROUP BY h.order_number,h.user_id,h.order_timestamp,h.amount,h.shipping_cost ORDER BY h.order_timestamp) t",
+  "data": [
+    {
+      "order_number": 6119006935,
+      "user_id": 995191553,
+      "order_timestamp": 1796125956197,
+      "header_amount": 1349.97,
+      "lines_amount": 1349.97,
+      "shipping_cost": 1349.97
+    },
+    {
+      "order_number": 6119006936,
+      "user_id": 970238720,
+      "order_timestamp": 1796125956286,
+      "header_amount": 1709.95,
+      "lines_amount": 359.98,
+      "shipping_cost": 359.98
+    },
+    {
+      "order_number": 6119007073,
+      "user_id": 150019408,
+      "order_timestamp": 1796126585136,
+      "header_amount": 809.97,
+      "lines_amount": 809.97,
+      "shipping_cost": 809.97
+    },
+    {
+      "order_number": 6119007074,
+      "user_id": 380515750,
+      "order_timestamp": 1796126585179,
+      "header_amount": 1409.95,
+      "lines_amount": 599.98,
+      "shipping_cost": 599.98
+    },
+    {
+      "order_number": 6119007181,
+      "user_id": 937106509,
+      "order_timestamp": 1796127297597,
+      "header_amount": 1399.99,
+      "lines_amount": 1399.99,
+      "shipping_cost": 1399.99
+    },
+    {
+      "order_number": 6119007182,
+      "user_id": 821655747,
+      "order_timestamp": 1796127297648,
+      "header_amount": 1419.97,
+      "lines_amount": 19.98,
+      "shipping_cost": 19.98
+    }
+  ]
+}

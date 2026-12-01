@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+scrape_configs:
+  - job_name: aos-windows
+    static_configs: [{targets: ['host.docker.internal:9184'], labels: {role: stand_and_generator}}]
+  - job_name: aos-jvm
+    static_configs:
+      - targets: ['tomcat_6:9404']
+        labels: {role: main}
+      - targets: ['tomcat_account:9404']
+        labels: {role: account}
+  - job_name: aos-docker
+    static_configs: [{targets: ['telegraf:9273']}]
+  - job_name: aos-postgres
+    static_configs: [{targets: ['postgres-exporter:9187']}]

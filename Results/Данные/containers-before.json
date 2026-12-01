@@ -1,0 +1,158 @@
+{
+  "aos-debug-tomcat_6-1": {
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 11201,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T09:55:42.590858196Z",
+      "FinishedAt": "2026-12-01T09:55:41.345644802Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-12-01T11:21:48.602033012Z",
+            "End": "2026-12-01T11:21:48.655290005Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 4: [: unexpected operator\n"
+          },
+          {
+            "Start": "2026-12-01T11:22:48.653954322Z",
+            "End": "2026-12-01T11:22:48.709517696Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 4: [: unexpected operator\n"
+          },
+          {
+            "Start": "2026-12-01T11:23:48.707718086Z",
+            "End": "2026-12-01T11:23:48.771961191Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 4: [: unexpected operator\n"
+          },
+          {
+            "Start": "2026-12-01T11:24:48.77035016Z",
+            "End": "2026-12-01T11:24:48.844130914Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 4: [: unexpected operator\n"
+          },
+          {
+            "Start": "2026-12-01T11:25:48.843132249Z",
+            "End": "2026-12-01T11:25:48.912357304Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 4: [: unexpected operator\n"
+          }
+        ]
+      }
+    },
+    "restartCount": 0
+  },
+  "aos-debug-tomcat_account-1": {
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 11630,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T09:55:53.798814601Z",
+      "FinishedAt": "2026-12-01T09:55:53.389077606Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-12-01T11:22:00.042158944Z",
+            "End": "2026-12-01T11:22:00.105204202Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 3: /healthcheck.sh: curl: not found\n\n"
+          },
+          {
+            "Start": "2026-12-01T11:23:00.103142234Z",
+            "End": "2026-12-01T11:23:00.170267614Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 3: /healthcheck.sh: curl: not found\n\n"
+          },
+          {
+            "Start": "2026-12-01T11:24:00.168483011Z",
+            "End": "2026-12-01T11:24:00.227335787Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 3: /healthcheck.sh: curl: not found\n\n"
+          },
+          {
+            "Start": "2026-12-01T11:25:00.225876721Z",
+            "End": "2026-12-01T11:25:00.293946428Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 3: /healthcheck.sh: curl: not found\n\n"
+          },
+          {
+            "Start": "2026-12-01T11:26:00.292191225Z",
+            "End": "2026-12-01T11:26:00.357946429Z",
+            "ExitCode": 0,
+            "Output": "/healthcheck.sh: 3: /healthcheck.sh: curl: not found\n\n"
+          }
+        ]
+      }
+    },
+    "restartCount": 0
+  },
+  "aos-debug-postgresql-1": {
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 923,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T09:49:21.677606112Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-12-01T11:26:16.08852843Z",
+            "End": "2026-12-01T11:26:16.173649298Z",
+            "ExitCode": 0,
+            "Output": "/var/run/postgresql:5432 - accepting connections\n"
+          },
+          {
+            "Start": "2026-12-01T11:26:21.174273215Z",
+            "End": "2026-12-01T11:26:21.275623203Z",
+            "ExitCode": 0,
+            "Output": "/var/run/postgresql:5432 - accepting connections\n"
+          },
+          {
+            "Start": "2026-12-01T11:26:26.277204484Z",
+            "End": "2026-12-01T11:26:26.356797944Z",
+            "ExitCode": 0,
+            "Output": "/var/run/postgresql:5432 - accepting connections\n"
+          },
+          {
+            "Start": "2026-12-01T11:26:31.358778271Z",
+            "End": "2026-12-01T11:26:31.444458333Z",
+            "ExitCode": 0,
+            "Output": "/var/run/postgresql:5432 - accepting connections\n"
+          },
+          {
+            "Start": "2026-12-01T11:26:36.445929542Z",
+            "End": "2026-12-01T11:26:36.561021662Z",
+            "ExitCode": 0,
+            "Output": "/var/run/postgresql:5432 - accepting connections\n"
+          }
+        ]
+      }
+    },
+    "restartCount": 0
+  }
+}

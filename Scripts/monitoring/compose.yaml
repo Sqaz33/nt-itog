@@ -1,0 +1,40 @@
+name: aos-monitor
+services:
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    command: ['--config.file=/etc/prometheus/prometheus.yml', '--storage.tsdb.retention.time=7d']
+    ports: ['127.0.0.1:9091:9090']
+    volumes: ['./prometheus.yml:/etc/prometheus/prometheus.yml:ro', 'prometheus-data:/prometheus']
+    extra_hosts: ['host.docker.internal:host-gateway']
+    networks: [default, aos]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    ports: ['127.0.0.1:3002:3000']
+    volumes: ['grafana-data:/var/lib/grafana', './provisioning:/etc/grafana/provisioning:ro', './dashboard.json:/var/lib/grafana/dashboards/aos.json:ro']
+    restart: unless-stopped
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
+    environment:
+      DATA_SOURCE_NAME: 'postgresql://aos_monitor:aos_monitor_test@postgresql:5432/adv_order?sslmode=disable'
+      PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres-exporter/queries.yaml
+    volumes: ['./postgres-queries.yml:/etc/postgres-exporter/queries.yaml:ro']
+    ports: ['127.0.0.1:9189:9187']
+    networks: [default, aos]
+    restart: unless-stopped
+  telegraf:
+    image: telegraf:1.32.3
+    user: '0'
+    entrypoint: [/usr/bin/telegraf]
+    volumes: ['./telegraf.conf:/etc/telegraf/telegraf.conf:ro', '/var/run/docker.sock:/var/run/docker.sock:ro']
+    ports: ['127.0.0.1:9276:9273']
+    restart: unless-stopped
+networks:
+  aos: {external: true, name: aos-debug_default}
+volumes:
+  prometheus-data:
+  grafana-data:
