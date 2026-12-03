@@ -2,21 +2,83 @@
   "uid": "aos-load-test",
   "title": "AOS | Нагрузочное тестирование",
   "schemaVersion": 39,
-  "version": 1,
-  "refresh": "5s",
+  "version": 2,
+  "refresh": "",
   "timezone": "browser",
   "time": {
-    "from": "now-30m",
-    "to": "now"
+    "from": "2026-12-01T11:26:34.968000Z",
+    "to": "2026-12-01T13:33:58.992000Z"
   },
   "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aos-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 6,
+            "lineWidth": 2,
+            "spanNulls": false,
+            "axisLabel": "Операций/мин"
+          },
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "id": 35,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aos_target_ops_per_minute",
+          "legendFormat": "План",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aos-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "sum(aos_started_ops_per_minute)",
+          "legendFormat": "Факт",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aos-prometheus"
+          }
+        }
+      ],
+      "title": "Интенсивность — план / факт (операций/мин)",
+      "type": "timeseries",
+      "description": "История завершённого прогона 01.12.2026. План и фактические старты бизнес-сценариев за минуту."
+    },
     {
       "id": 1,
       "type": "timeseries",
       "title": "Источники метрик — 1 доступен, 0 недоступен",
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 8,
         "w": 12,
         "h": 8
       },
@@ -62,7 +124,7 @@
       "title": "Windows — загрузка CPU по ядрам",
       "gridPos": {
         "x": 12,
-        "y": 0,
+        "y": 8,
         "w": 12,
         "h": 8
       },
@@ -108,7 +170,7 @@
       "title": "Windows — загрузка CPU",
       "gridPos": {
         "x": 0,
-        "y": 8,
+        "y": 16,
         "w": 12,
         "h": 8
       },
@@ -154,7 +216,7 @@
       "title": "Windows — CPU процессов, % одного ядра",
       "gridPos": {
         "x": 12,
-        "y": 8,
+        "y": 16,
         "w": 12,
         "h": 8
       },
@@ -200,7 +262,7 @@
       "title": "Windows — доступная память",
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 24,
         "w": 12,
         "h": 8
       },
@@ -246,7 +308,7 @@
       "title": "Windows — операции подкачки",
       "gridPos": {
         "x": 12,
-        "y": 16,
+        "y": 24,
         "w": 12,
         "h": 8
       },
@@ -292,7 +354,7 @@
       "title": "Windows — средняя задержка записи диска",
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 32,
         "w": 12,
         "h": 8
       },
@@ -338,7 +400,7 @@
       "title": "Windows — очередь диска",
       "gridPos": {
         "x": 12,
-        "y": 24,
+        "y": 32,
         "w": 12,
         "h": 8
       },
@@ -384,7 +446,7 @@
       "title": "Windows — входящий / исходящий трафик",
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 40,
         "w": 12,
         "h": 8
       },
@@ -430,7 +492,7 @@
       "title": "Windows — ошибки сетевых интерфейсов",
       "gridPos": {
         "x": 12,
-        "y": 32,
+        "y": 40,
         "w": 12,
         "h": 8
       },
@@ -476,7 +538,7 @@
       "title": "Контейнеры — занятые ядра CPU",
       "gridPos": {
         "x": 0,
-        "y": 40,
+        "y": 48,
         "w": 12,
         "h": 8
       },
@@ -522,7 +584,7 @@
       "title": "Контейнеры — память",
       "gridPos": {
         "x": 12,
-        "y": 40,
+        "y": 48,
         "w": 12,
         "h": 8
       },
@@ -568,7 +630,7 @@
       "title": "Контейнеры — перезапуски",
       "gridPos": {
         "x": 0,
-        "y": 48,
+        "y": 56,
         "w": 12,
         "h": 8
       },
@@ -614,7 +676,7 @@
       "title": "Контейнеры — OOM",
       "gridPos": {
         "x": 12,
-        "y": 48,
+        "y": 56,
         "w": 12,
         "h": 8
       },
@@ -660,7 +722,7 @@
       "title": "JVM — используемый heap",
       "gridPos": {
         "x": 0,
-        "y": 56,
+        "y": 64,
         "w": 12,
         "h": 8
       },
@@ -706,7 +768,7 @@
       "title": "JVM — занятая память старого поколения после GC",
       "gridPos": {
         "x": 12,
-        "y": 56,
+        "y": 64,
         "w": 12,
         "h": 8
       },
@@ -752,7 +814,7 @@
       "title": "JVM — время GC в секунду",
       "gridPos": {
         "x": 0,
-        "y": 64,
+        "y": 72,
         "w": 12,
         "h": 8
       },
@@ -798,7 +860,7 @@
       "title": "Tomcat — занятые потоки обработки",
       "gridPos": {
         "x": 12,
-        "y": 64,
+        "y": 72,
         "w": 12,
         "h": 8
       },
@@ -844,7 +906,7 @@
       "title": "PostgreSQL — соединения по БД",
       "gridPos": {
         "x": 0,
-        "y": 72,
+        "y": 80,
         "w": 12,
         "h": 8
       },
@@ -890,7 +952,7 @@
       "title": "PostgreSQL — активные ожидания",
       "gridPos": {
         "x": 12,
-        "y": 72,
+        "y": 80,
         "w": 12,
         "h": 8
       },
@@ -936,7 +998,7 @@
       "title": "PostgreSQL — заблокированные сеансы",
       "gridPos": {
         "x": 0,
-        "y": 80,
+        "y": 88,
         "w": 12,
         "h": 8
       },
@@ -982,7 +1044,7 @@
       "title": "PostgreSQL — commit / rollback в секунду",
       "gridPos": {
         "x": 12,
-        "y": 80,
+        "y": 88,
         "w": 12,
         "h": 8
       },
@@ -1028,7 +1090,7 @@
       "title": "PostgreSQL — попадания в кеш",
       "gridPos": {
         "x": 0,
-        "y": 88,
+        "y": 96,
         "w": 12,
         "h": 8
       },
@@ -1074,7 +1136,7 @@
       "title": "PostgreSQL — взаимные блокировки",
       "gridPos": {
         "x": 12,
-        "y": 88,
+        "y": 96,
         "w": 12,
         "h": 8
       },
@@ -1120,7 +1182,7 @@
       "title": "SQL — время выполнения в мс/с, топ 10",
       "gridPos": {
         "x": 0,
-        "y": 96,
+        "y": 104,
         "w": 12,
         "h": 8
       },
@@ -1166,7 +1228,7 @@
       "title": "SQL — вызовы в секунду, топ 10",
       "gridPos": {
         "x": 12,
-        "y": 96,
+        "y": 104,
         "w": 12,
         "h": 8
       },
