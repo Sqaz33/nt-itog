@@ -14,3 +14,5 @@ scrape_configs:
     static_configs: [{targets: ['telegraf:9273']}]
   - job_name: aos-postgres
     static_configs: [{targets: ['postgres-exporter:9187']}]
+  - job_name: aos-jmeter
+    static_configs: [{targets: ['host.docker.internal:9198']}]
