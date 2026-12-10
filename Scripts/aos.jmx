@@ -509,30 +509,16 @@
                 <boolProp name="ISREGEX">false</boolProp>
               </JSONPathAssertion>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить товар и выбрать цвет" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить цену товара" enabled="true">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
                 <stringProp name="cacheKey">true</stringProp>
-                <stringProp name="script">def p=new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
-def colors=p.colors.findAll { (it.inStock ?: 0).toInteger() &gt; 0 }
-if (!(colors)) {
+                <stringProp name="script">def product = new groovy.json.JsonSlurper().parseText(prev.responseDataAsString)
+if (!(product.price instanceof Number) || product.price &lt;= 0) {
     AssertionResult.setFailure(true)
-    AssertionResult.setFailureMessage(&apos;No available colors&apos;)
-    return
-}
-def c=colors[java.util.concurrent.ThreadLocalRandom.current().nextInt(colors.size())]
-int maximum=Math.min(3,c.inStock as int)
-vars.put(&apos;color&apos;,c.code as String)
-vars.put(&apos;quantity&apos;,java.util.concurrent.ThreadLocalRandom.current().nextInt(1,maximum+1).toString())
-vars.put(&apos;price&apos;,p.price.toString())
-if (!(p.price.toString().toBigDecimal()&gt;0)) {
-    AssertionResult.setFailure(true)
-    AssertionResult.setFailureMessage(&apos;Invalid product price&apos;)
-    return
-}
-vars.put(&apos;productName&apos;,p.productName)
-vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apos;quantity&apos;).toInteger()).setScale(2).toPlainString())</stringProp>
+    AssertionResult.setFailureMessage(&apos;Цена товара должна быть числом больше нуля&apos;)
+}</stringProp>
               </JSR223Assertion>
               <hashTree/>
             </hashTree>
@@ -553,7 +539,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV | Учётные записи" enabled="true">
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV | Учётные записи">
           <stringProp name="filename">data/users.csv</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
           <stringProp name="variableNames">login,password,firstName,lastName,countryCode,city,state,address,zip,phone</stringProp>
@@ -565,7 +551,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
           <boolProp name="stopThread">false</boolProp>
         </CSVDataSet>
         <hashTree/>
-        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC02_РаботаСКорзиной">
+        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC02_РаботаСКорзиной" enabled="true">
           <boolProp name="TransactionController.includeTimers">false</boolProp>
         </TransactionController>
         <hashTree>
@@ -596,7 +582,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
                 <collectionProp name="HeaderManager.headers">
                   <elementProp name="User-Agent" elementType="Header">
                     <stringProp name="Header.name">User-Agent</stringProp>
@@ -655,7 +641,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить токен">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить токен" enabled="true">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">token</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?token&gt;([^&lt;]+)&lt;/</stringProp>
@@ -665,7 +651,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить авторизацию">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить авторизацию" enabled="true">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">authBase64</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?t_authorization&gt;([^&lt;]+)&lt;/</stringProp>
@@ -685,7 +671,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить сессию">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить сессию" enabled="true">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -697,7 +683,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
 }</stringProp>
               </JSR223Assertion>
               <hashTree/>
-              <kg.apc.jmeter.timers.VariableThroughputTimer guiclass="kg.apc.jmeter.timers.VariableThroughputTimerGui" testclass="kg.apc.jmeter.timers.VariableThroughputTimer" testname="UC02">
+              <kg.apc.jmeter.timers.VariableThroughputTimer guiclass="kg.apc.jmeter.timers.VariableThroughputTimerGui" testclass="kg.apc.jmeter.timers.VariableThroughputTimer" testname="UC02" enabled="true">
                 <collectionProp name="load_profile">
                   <collectionProp name="-201336648">
                     <stringProp name="0">0.003333333</stringProp>
@@ -1056,26 +1042,20 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | PUT cart" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | POST add product" enabled="true">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
               <stringProp name="HTTPSampler.port">${port}</stringProp>
               <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
               <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
-              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}</stringProp>
+              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}/product/${productId}/color/${color}?quantity=${quantity}</stringProp>
               <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-              <stringProp name="HTTPSampler.method">PUT</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
               <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
-                <collectionProp name="Arguments.arguments">
-                  <elementProp name="" elementType="HTTPArgument">
-                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                    <stringProp name="Argument.value">[{&quot;productId&quot;:${productId},&quot;hexColor&quot;:&quot;${color}&quot;,&quot;quantity&quot;:${quantity},&quot;hasWarranty&quot;:false}]</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
-                </collectionProp>
+              <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+                <collectionProp name="Arguments.arguments"/>
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
@@ -1108,9 +1088,9 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 201" enabled="true">
                 <collectionProp name="Asserion.test_strings">
-                  <stringProp name="49586">200</stringProp>
+                  <stringProp name="49587">201</stringProp>
                 </collectionProp>
                 <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
                 <boolProp name="Assertion.assume_success">false</boolProp>
@@ -1123,9 +1103,9 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
               </UniformRandomTimer>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Товар добавлен" enabled="true">
-                <stringProp name="JSON_PATH">$.success</stringProp>
-                <stringProp name="EXPECTED_VALUE">true</stringProp>
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Корзина пользователя получена" enabled="true">
+                <stringProp name="JSON_PATH">$.userId</stringProp>
+                <stringProp name="EXPECTED_VALUE">${userId}</stringProp>
                 <boolProp name="JSONVALIDATION">true</boolProp>
                 <boolProp name="EXPECT_NULL">false</boolProp>
                 <boolProp name="INVERT">false</boolProp>
@@ -1381,7 +1361,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
           </hashTree>
         </hashTree>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="_UC03_Покупка" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="_UC03_Покупка">
         <stringProp name="ThreadGroup.num_threads">${__P(users3,15)}</stringProp>
         <intProp name="ThreadGroup.ramp_time">60</intProp>
         <stringProp name="ThreadGroup.duration">${__P(duration,5940)}</stringProp>
@@ -1395,7 +1375,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV | Учётные записи" enabled="true">
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV | Учётные записи">
           <stringProp name="filename">data/users.csv</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
           <stringProp name="variableNames">login,password,firstName,lastName,countryCode,city,state,address,zip,phone</stringProp>
@@ -1407,15 +1387,15 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
           <boolProp name="stopThread">false</boolProp>
         </CSVDataSet>
         <hashTree/>
-        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_Покупка" enabled="true">
+        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_Покупка">
           <boolProp name="TransactionController.includeTimers">false</boolProp>
         </TransactionController>
         <hashTree>
-          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_01_Авторизация" enabled="true">
+          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_01_Авторизация">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Вход | POST AccountLoginRequest" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Вход | POST AccountLoginRequest">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -1487,7 +1467,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить userId" enabled="true">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить userId">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">userId</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?userId&gt;(\d+)&lt;/</stringProp>
@@ -1497,7 +1477,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить токен" enabled="true">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить токен">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">token</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?token&gt;([^&lt;]+)&lt;/</stringProp>
@@ -1507,7 +1487,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить авторизацию" enabled="true">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Получить авторизацию">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">authBase64</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?t_authorization&gt;([^&lt;]+)&lt;/</stringProp>
@@ -1517,7 +1497,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Подготовить авторизацию" enabled="true">
+              <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Подготовить авторизацию">
                 <stringProp name="RegexExtractor.useHeaders">false</stringProp>
                 <stringProp name="RegexExtractor.refname">authorization</stringProp>
                 <stringProp name="RegexExtractor.regex">&lt;(?:\w+:)?t_authorization&gt;([^&lt;]+)&lt;/</stringProp>
@@ -1527,7 +1507,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
               </RegexExtractor>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить сессию" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить сессию">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -1635,7 +1615,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Каталог | GET categories" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Каталог | GET categories">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -1652,7 +1632,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
                 <collectionProp name="HeaderManager.headers">
                   <elementProp name="User-Agent" elementType="Header">
                     <stringProp name="Header.name">User-Agent</stringProp>
@@ -1677,7 +1657,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -1687,13 +1667,13 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Выбрать категорию" enabled="true">
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Выбрать категорию">
                 <stringProp name="JSONPostProcessor.referenceNames">categoryId</stringProp>
                 <stringProp name="JSONPostProcessor.jsonPathExprs">$[*].categoryId</stringProp>
                 <stringProp name="JSONPostProcessor.match_numbers">0</stringProp>
               </JSONPostProcessor>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Категории получены" enabled="true">
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Категории получены">
                 <stringProp name="JSON_PATH">$[0].categoryId</stringProp>
                 <stringProp name="EXPECTED_VALUE"></stringProp>
                 <boolProp name="JSONVALIDATION">false</boolProp>
@@ -1703,7 +1683,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
               </JSONPathAssertion>
               <hashTree/>
             </hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Категория | GET products" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Категория | GET products">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -1720,7 +1700,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
                 <collectionProp name="HeaderManager.headers">
                   <elementProp name="User-Agent" elementType="Header">
                     <stringProp name="Header.name">User-Agent</stringProp>
@@ -1745,7 +1725,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -1755,12 +1735,12 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя" enabled="true">
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя">
                 <stringProp name="ConstantTimer.delay">${thinkMinMs}</stringProp>
                 <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
               </UniformRandomTimer>
               <hashTree/>
-              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Выбрать товар" enabled="true">
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Выбрать товар">
                 <stringProp name="JSONPostProcessor.referenceNames">productId</stringProp>
                 <stringProp name="JSONPostProcessor.jsonPathExprs">$.products[?(@.productStatus == &quot;Active&quot;)].productId</stringProp>
                 <stringProp name="JSONPostProcessor.match_numbers">0</stringProp>
@@ -1782,7 +1762,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
               </JSONPathAssertion>
               <hashTree/>
             </hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Товар | GET product" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Товар | GET product">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -1824,7 +1804,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -1834,12 +1814,12 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя" enabled="true">
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя">
                 <stringProp name="ConstantTimer.delay">${thinkMinMs}</stringProp>
                 <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
               </UniformRandomTimer>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="ID товара совпадает" enabled="true">
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="ID товара совпадает">
                 <stringProp name="JSON_PATH">$.productId</stringProp>
                 <stringProp name="EXPECTED_VALUE">${productId}</stringProp>
                 <boolProp name="JSONVALIDATION">true</boolProp>
@@ -1848,7 +1828,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="ISREGEX">false</boolProp>
               </JSONPathAssertion>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Название товара совпадает" enabled="true">
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Название товара совпадает">
                 <stringProp name="JSON_PATH">$.productName</stringProp>
                 <stringProp name="EXPECTED_VALUE">${selectedName}</stringProp>
                 <boolProp name="JSONVALIDATION">true</boolProp>
@@ -1857,7 +1837,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="ISREGEX">false</boolProp>
               </JSONPathAssertion>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Категория совпадает" enabled="true">
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Категория совпадает">
                 <stringProp name="JSON_PATH">$.categoryId</stringProp>
                 <stringProp name="EXPECTED_VALUE">${categoryId}</stringProp>
                 <boolProp name="JSONVALIDATION">true</boolProp>
@@ -1866,7 +1846,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="ISREGEX">false</boolProp>
               </JSONPathAssertion>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить товар и выбрать цвет" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить товар и выбрать цвет">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -1894,97 +1874,20 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
               <hashTree/>
             </hashTree>
           </hashTree>
-          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_03_ДобавитьВКорзину" enabled="true">
+          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_03_ДобавитьВКорзину">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | PUT cart" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | POST add product">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
               <stringProp name="HTTPSampler.port">${port}</stringProp>
               <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
               <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
-              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}</stringProp>
+              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}/product/${productId}/color/${color}?quantity=${quantity}</stringProp>
               <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-              <stringProp name="HTTPSampler.method">PUT</stringProp>
-              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
-                <collectionProp name="Arguments.arguments">
-                  <elementProp name="" elementType="HTTPArgument">
-                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                    <stringProp name="Argument.value">[{&quot;productId&quot;:${productId},&quot;hexColor&quot;:&quot;${color}&quot;,&quot;quantity&quot;:${quantity},&quot;hasWarranty&quot;:false}]</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
-                </collectionProp>
-              </elementProp>
-            </HTTPSamplerProxy>
-            <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
-                <collectionProp name="HeaderManager.headers">
-                  <elementProp name="User-Agent" elementType="Header">
-                    <stringProp name="Header.name">User-Agent</stringProp>
-                    <stringProp name="Header.value">Mozilla/5.0 (Windows NT 10.0; Win64; x64)</stringProp>
-                  </elementProp>
-                  <elementProp name="Accept" elementType="Header">
-                    <stringProp name="Header.name">Accept</stringProp>
-                    <stringProp name="Header.value">application/json, text/plain, */*</stringProp>
-                  </elementProp>
-                  <elementProp name="Content-Type" elementType="Header">
-                    <stringProp name="Header.name">Content-Type</stringProp>
-                    <stringProp name="Header.value">application/json; charset=UTF-8</stringProp>
-                  </elementProp>
-                  <elementProp name="Origin" elementType="Header">
-                    <stringProp name="Header.name">Origin</stringProp>
-                    <stringProp name="Header.value">${protocol}://${host}:${port}</stringProp>
-                  </elementProp>
-                  <elementProp name="Referer" elementType="Header">
-                    <stringProp name="Header.name">Referer</stringProp>
-                    <stringProp name="Header.value">${protocol}://${host}:${port}/</stringProp>
-                  </elementProp>
-                  <elementProp name="Authorization" elementType="Header">
-                    <stringProp name="Header.name">Authorization</stringProp>
-                    <stringProp name="Header.value">${authorization}</stringProp>
-                  </elementProp>
-                </collectionProp>
-              </HeaderManager>
-              <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
-                <collectionProp name="Asserion.test_strings">
-                  <stringProp name="49586">200</stringProp>
-                </collectionProp>
-                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-                <boolProp name="Assertion.assume_success">false</boolProp>
-                <intProp name="Assertion.test_type">8</intProp>
-                <stringProp name="Assertion.custom_message"></stringProp>
-              </ResponseAssertion>
-              <hashTree/>
-              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя" enabled="true">
-                <stringProp name="ConstantTimer.delay">${thinkMinMs}</stringProp>
-                <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
-              </UniformRandomTimer>
-              <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Товар добавлен" enabled="true">
-                <stringProp name="JSON_PATH">$.success</stringProp>
-                <stringProp name="EXPECTED_VALUE">true</stringProp>
-                <boolProp name="JSONVALIDATION">true</boolProp>
-                <boolProp name="EXPECT_NULL">false</boolProp>
-                <boolProp name="INVERT">false</boolProp>
-                <boolProp name="ISREGEX">false</boolProp>
-              </JSONPathAssertion>
-              <hashTree/>
-            </hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | GET cart" enabled="true">
-              <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
-              <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
-              <stringProp name="HTTPSampler.domain">${host}</stringProp>
-              <stringProp name="HTTPSampler.port">${port}</stringProp>
-              <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
-              <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
-              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}</stringProp>
-              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-              <stringProp name="HTTPSampler.method">GET</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
               <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
               <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
               <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
@@ -2021,7 +1924,78 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 201" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49587">201</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <boolProp name="Assertion.assume_success">false</boolProp>
+                <intProp name="Assertion.test_type">8</intProp>
+                <stringProp name="Assertion.custom_message"></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя" enabled="true">
+                <stringProp name="ConstantTimer.delay">${thinkMinMs}</stringProp>
+                <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Корзина пользователя получена" enabled="true">
+                <stringProp name="JSON_PATH">$.userId</stringProp>
+                <stringProp name="EXPECTED_VALUE">${userId}</stringProp>
+                <boolProp name="JSONVALIDATION">true</boolProp>
+                <boolProp name="EXPECT_NULL">false</boolProp>
+                <boolProp name="INVERT">false</boolProp>
+                <boolProp name="ISREGEX">false</boolProp>
+              </JSONPathAssertion>
+              <hashTree/>
+            </hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Корзина | GET cart">
+              <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.domain">${host}</stringProp>
+              <stringProp name="HTTPSampler.port">${port}</stringProp>
+              <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+              <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+              <stringProp name="HTTPSampler.path">/order/api/v1/carts/${userId}</stringProp>
+              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+              <stringProp name="HTTPSampler.method">GET</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+                <collectionProp name="Arguments.arguments"/>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
+                <collectionProp name="HeaderManager.headers">
+                  <elementProp name="User-Agent" elementType="Header">
+                    <stringProp name="Header.name">User-Agent</stringProp>
+                    <stringProp name="Header.value">Mozilla/5.0 (Windows NT 10.0; Win64; x64)</stringProp>
+                  </elementProp>
+                  <elementProp name="Accept" elementType="Header">
+                    <stringProp name="Header.name">Accept</stringProp>
+                    <stringProp name="Header.value">application/json, text/plain, */*</stringProp>
+                  </elementProp>
+                  <elementProp name="Content-Type" elementType="Header">
+                    <stringProp name="Header.name">Content-Type</stringProp>
+                    <stringProp name="Header.value">application/json; charset=UTF-8</stringProp>
+                  </elementProp>
+                  <elementProp name="Origin" elementType="Header">
+                    <stringProp name="Header.name">Origin</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}</stringProp>
+                  </elementProp>
+                  <elementProp name="Referer" elementType="Header">
+                    <stringProp name="Header.name">Referer</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}/</stringProp>
+                  </elementProp>
+                  <elementProp name="Authorization" elementType="Header">
+                    <stringProp name="Header.name">Authorization</stringProp>
+                    <stringProp name="Header.value">${authorization}</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </HeaderManager>
+              <hashTree/>
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -2031,7 +2005,7 @@ vars.put(&apos;goodsTotal&apos;,(p.price.toString().toBigDecimal()*vars.get(&apo
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить состав и сумму" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить состав и сумму">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -2081,7 +2055,168 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Доставка | POST shippingcost" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Аккаунт | POST GetAccountByIdRequest">
+              <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.domain">${host}</stringProp>
+              <stringProp name="HTTPSampler.port">${accountPort}</stringProp>
+              <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+              <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+              <stringProp name="HTTPSampler.path">/accountservice/ws</stringProp>
+              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">&lt;s:Envelope xmlns:s=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:a=&quot;com.advantage.online.store.accountservice&quot;&gt;&lt;s:Body&gt;&lt;a:GetAccountByIdRequest&gt;&lt;a:accountId&gt;${userId}&lt;/a:accountId&gt;&lt;a:base64Token&gt;${authorization}&lt;/a:base64Token&gt;&lt;/a:GetAccountByIdRequest&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
+                <collectionProp name="HeaderManager.headers">
+                  <elementProp name="User-Agent" elementType="Header">
+                    <stringProp name="Header.name">User-Agent</stringProp>
+                    <stringProp name="Header.value">Mozilla/5.0 (Windows NT 10.0; Win64; x64)</stringProp>
+                  </elementProp>
+                  <elementProp name="Accept" elementType="Header">
+                    <stringProp name="Header.name">Accept</stringProp>
+                    <stringProp name="Header.value">text/xml</stringProp>
+                  </elementProp>
+                  <elementProp name="Content-Type" elementType="Header">
+                    <stringProp name="Header.name">Content-Type</stringProp>
+                    <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+                  </elementProp>
+                  <elementProp name="Origin" elementType="Header">
+                    <stringProp name="Header.name">Origin</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}</stringProp>
+                  </elementProp>
+                  <elementProp name="Referer" elementType="Header">
+                    <stringProp name="Header.name">Referer</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}/</stringProp>
+                  </elementProp>
+                  <elementProp name="SOAPAction" elementType="Header">
+                    <stringProp name="Header.name">SOAPAction</stringProp>
+                    <stringProp name="Header.value">com.advantage.online.store.accountservice/GetAccountByIdRequest</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </HeaderManager>
+              <hashTree/>
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49586">200</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <boolProp name="Assertion.assume_success">false</boolProp>
+                <intProp name="Assertion.test_type">8</intProp>
+                <stringProp name="Assertion.custom_message"></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <XPathAssertion guiclass="XPathAssertionGui" testclass="XPathAssertion" testname="Проверить ответ аккаунта">
+                <stringProp name="XPath.xpath">//*[local-name()=&apos;GetAccountByIdResponse&apos;]/*[local-name()=&apos;AccountResponse&apos;][*[local-name()=&apos;id&apos;]=&apos;${userId}&apos;]</stringProp>
+                <boolProp name="XPath.negate">false</boolProp>
+                <boolProp name="XPath.validate">false</boolProp>
+                <boolProp name="XPath.whitespace">false</boolProp>
+                <boolProp name="XPath.tolerant">false</boolProp>
+                <boolProp name="XPath.namespace">false</boolProp>
+                <boolProp name="XPath.report_errors">true</boolProp>
+              </XPathAssertion>
+              <hashTree/>
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Получить данные доставки">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="filename"></stringProp>
+                <stringProp name="parameters"></stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">def account = new XmlSlurper().parseText(prev.responseDataAsString).&apos;**&apos;.find {
+    it.name() == &apos;AccountResponse&apos;
+}
+[firstName:&apos;firstName&apos;, lastName:&apos;lastName&apos;, countryCode:&apos;countryIsoName&apos;,
+ city:&apos;cityName&apos;, state:&apos;stateProvince&apos;, address:&apos;address&apos;, zip:&apos;zipcode&apos;,
+ phone:&apos;phoneNumber&apos;].each { variable, field -&gt;
+    vars.put(variable, account.&quot;${field}&quot;.text())
+}</stringProp>
+              </JSR223PostProcessor>
+              <hashTree/>
+            </hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Профиль | POST GetAccountByIdNewRequest">
+              <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.domain">${host}</stringProp>
+              <stringProp name="HTTPSampler.port">${accountPort}</stringProp>
+              <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+              <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+              <stringProp name="HTTPSampler.path">/accountservice/ws</stringProp>
+              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">&lt;s:Envelope xmlns:s=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:a=&quot;com.advantage.online.store.accountservice&quot;&gt;&lt;s:Body&gt;&lt;a:GetAccountByIdNewRequest&gt;&lt;a:accountId&gt;${userId}&lt;/a:accountId&gt;&lt;a:base64Token&gt;${authorization}&lt;/a:base64Token&gt;&lt;/a:GetAccountByIdNewRequest&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
+                <collectionProp name="HeaderManager.headers">
+                  <elementProp name="User-Agent" elementType="Header">
+                    <stringProp name="Header.name">User-Agent</stringProp>
+                    <stringProp name="Header.value">Mozilla/5.0 (Windows NT 10.0; Win64; x64)</stringProp>
+                  </elementProp>
+                  <elementProp name="Accept" elementType="Header">
+                    <stringProp name="Header.name">Accept</stringProp>
+                    <stringProp name="Header.value">text/xml</stringProp>
+                  </elementProp>
+                  <elementProp name="Content-Type" elementType="Header">
+                    <stringProp name="Header.name">Content-Type</stringProp>
+                    <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+                  </elementProp>
+                  <elementProp name="Origin" elementType="Header">
+                    <stringProp name="Header.name">Origin</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}</stringProp>
+                  </elementProp>
+                  <elementProp name="Referer" elementType="Header">
+                    <stringProp name="Header.name">Referer</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}/</stringProp>
+                  </elementProp>
+                  <elementProp name="SOAPAction" elementType="Header">
+                    <stringProp name="Header.name">SOAPAction</stringProp>
+                    <stringProp name="Header.value">com.advantage.online.store.accountservice/GetAccountByIdNewRequest</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </HeaderManager>
+              <hashTree/>
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49586">200</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <boolProp name="Assertion.assume_success">false</boolProp>
+                <intProp name="Assertion.test_type">8</intProp>
+                <stringProp name="Assertion.custom_message"></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <XPathAssertion guiclass="XPathAssertionGui" testclass="XPathAssertion" testname="Проверить ответ аккаунта">
+                <stringProp name="XPath.xpath">//*[local-name()=&apos;GetAccountByIdNewResponse&apos;]/*[local-name()=&apos;AccountResponse&apos;][*[local-name()=&apos;id&apos;]=&apos;${userId}&apos;]</stringProp>
+                <boolProp name="XPath.negate">false</boolProp>
+                <boolProp name="XPath.validate">false</boolProp>
+                <boolProp name="XPath.whitespace">false</boolProp>
+                <boolProp name="XPath.tolerant">false</boolProp>
+                <boolProp name="XPath.namespace">false</boolProp>
+                <boolProp name="XPath.report_errors">true</boolProp>
+              </XPathAssertion>
+              <hashTree/>
+            </hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Доставка | POST shippingcost">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -2104,7 +2239,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
                 <collectionProp name="HeaderManager.headers">
                   <elementProp name="User-Agent" elementType="Header">
                     <stringProp name="Header.name">User-Agent</stringProp>
@@ -2129,7 +2264,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -2139,12 +2274,12 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя" enabled="true">
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Пауза пользователя">
                 <stringProp name="ConstantTimer.delay">${thinkMinMs}</stringProp>
                 <stringProp name="RandomTimer.range">${thinkRangeMs}</stringProp>
               </UniformRandomTimer>
               <hashTree/>
-              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Доставка рассчитана" enabled="true">
+              <JSONPathAssertion guiclass="JSONPathAssertionGui" testclass="JSONPathAssertion" testname="Доставка рассчитана">
                 <stringProp name="JSON_PATH">$.code</stringProp>
                 <stringProp name="EXPECTED_VALUE">Ok</stringProp>
                 <boolProp name="JSONVALIDATION">true</boolProp>
@@ -2153,13 +2288,13 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <boolProp name="ISREGEX">false</boolProp>
               </JSONPathAssertion>
               <hashTree/>
-              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Сохранить shippingAmount" enabled="true">
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Сохранить shippingAmount">
                 <stringProp name="JSONPostProcessor.referenceNames">shippingAmount</stringProp>
                 <stringProp name="JSONPostProcessor.jsonPathExprs">$.amount</stringProp>
                 <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
               </JSONPostProcessor>
               <hashTree/>
-              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Сохранить currency" enabled="true">
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Сохранить currency">
                 <stringProp name="JSONPostProcessor.referenceNames">currency</stringProp>
                 <stringProp name="JSONPostProcessor.jsonPathExprs">$.currency</stringProp>
                 <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -2171,7 +2306,7 @@ if (!((p.price.toString().toBigDecimal()*(p.quantity as int)).setScale(2)==vars.
                 <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
               </JSONPostProcessor>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить расчёт доставки" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить расчёт доставки">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -2194,12 +2329,85 @@ if (!(vars.get(&apos;transactionDate&apos;))) {
               </JSR223Assertion>
               <hashTree/>
             </hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Способы оплаты | POST GetAccountPaymentPreferencesRequest">
+              <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
+              <stringProp name="HTTPSampler.domain">${host}</stringProp>
+              <stringProp name="HTTPSampler.port">${accountPort}</stringProp>
+              <stringProp name="HTTPSampler.protocol">${protocol}</stringProp>
+              <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+              <stringProp name="HTTPSampler.path">/accountservice/ws</stringProp>
+              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">&lt;s:Envelope xmlns:s=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:a=&quot;com.advantage.online.store.accountservice&quot;&gt;&lt;s:Body&gt;&lt;a:GetAccountPaymentPreferencesRequest&gt;&lt;a:accountId&gt;${userId}&lt;/a:accountId&gt;&lt;a:base64Token&gt;${authorization}&lt;/a:base64Token&gt;&lt;/a:GetAccountPaymentPreferencesRequest&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
+                <collectionProp name="HeaderManager.headers">
+                  <elementProp name="User-Agent" elementType="Header">
+                    <stringProp name="Header.name">User-Agent</stringProp>
+                    <stringProp name="Header.value">Mozilla/5.0 (Windows NT 10.0; Win64; x64)</stringProp>
+                  </elementProp>
+                  <elementProp name="Accept" elementType="Header">
+                    <stringProp name="Header.name">Accept</stringProp>
+                    <stringProp name="Header.value">text/xml</stringProp>
+                  </elementProp>
+                  <elementProp name="Content-Type" elementType="Header">
+                    <stringProp name="Header.name">Content-Type</stringProp>
+                    <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+                  </elementProp>
+                  <elementProp name="Origin" elementType="Header">
+                    <stringProp name="Header.name">Origin</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}</stringProp>
+                  </elementProp>
+                  <elementProp name="Referer" elementType="Header">
+                    <stringProp name="Header.name">Referer</stringProp>
+                    <stringProp name="Header.value">${protocol}://${host}:${port}/</stringProp>
+                  </elementProp>
+                  <elementProp name="SOAPAction" elementType="Header">
+                    <stringProp name="Header.name">SOAPAction</stringProp>
+                    <stringProp name="Header.value">com.advantage.online.store.accountservice/GetAccountPaymentPreferencesRequest</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </HeaderManager>
+              <hashTree/>
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49586">200</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <boolProp name="Assertion.assume_success">false</boolProp>
+                <intProp name="Assertion.test_type">8</intProp>
+                <stringProp name="Assertion.custom_message"></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <XPathAssertion guiclass="XPathAssertionGui" testclass="XPathAssertion" testname="Проверить ответ аккаунта">
+                <stringProp name="XPath.xpath">//*[local-name()=&apos;PaymentPreferences&apos;]</stringProp>
+                <boolProp name="XPath.negate">false</boolProp>
+                <boolProp name="XPath.validate">false</boolProp>
+                <boolProp name="XPath.whitespace">false</boolProp>
+                <boolProp name="XPath.tolerant">false</boolProp>
+                <boolProp name="XPath.namespace">false</boolProp>
+                <boolProp name="XPath.report_errors">true</boolProp>
+              </XPathAssertion>
+              <hashTree/>
+            </hashTree>
           </hashTree>
-          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_05_ОплатитьЗаказ" enabled="true">
+          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_05_ОплатитьЗаказ">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Покупка | POST order" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Покупка | POST order">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -2301,11 +2509,11 @@ if (!(vars.get(&apos;transactionDate&apos;))) {
               <hashTree/>
             </hashTree>
           </hashTree>
-          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_06_ПроверитьЗаказ" enabled="true">
+          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_06_ПроверитьЗаказ">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Заказ | GET history lines" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Заказ | GET history lines">
               <stringProp name="HTTPSampler.connect_timeout">${connectTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.response_timeout">${responseTimeoutMs}</stringProp>
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
@@ -2419,7 +2627,7 @@ if (!(p.PricePerUnit.toString().toBigDecimal()==vars.get(&apos;price&apos;).toBi
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки" enabled="true">
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP | Заголовки">
                 <collectionProp name="HeaderManager.headers">
                   <elementProp name="User-Agent" elementType="Header">
                     <stringProp name="Header.name">User-Agent</stringProp>
@@ -2448,7 +2656,7 @@ if (!(p.PricePerUnit.toString().toBigDecimal()==vars.get(&apos;price&apos;).toBi
                 </collectionProp>
               </HeaderManager>
               <hashTree/>
-              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200" enabled="true">
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="HTTP 200">
                 <collectionProp name="Asserion.test_strings">
                   <stringProp name="49586">200</stringProp>
                 </collectionProp>
@@ -2458,7 +2666,7 @@ if (!(p.PricePerUnit.toString().toBigDecimal()==vars.get(&apos;price&apos;).toBi
                 <stringProp name="Assertion.custom_message"></stringProp>
               </ResponseAssertion>
               <hashTree/>
-              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить стоимость заказа и доставки" enabled="true">
+              <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Проверить стоимость заказа и доставки">
                 <stringProp name="scriptLanguage">groovy</stringProp>
                 <stringProp name="filename"></stringProp>
                 <stringProp name="parameters"></stringProp>
@@ -2489,7 +2697,7 @@ if (!(order.paymentMethod==&apos;SafePay&apos;)) {
               <hashTree/>
             </hashTree>
           </hashTree>
-          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_07_ЗавершитьСеанс" enabled="true">
+          <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="_UC03_07_ЗавершитьСеанс">
             <boolProp name="TransactionController.includeTimers">false</boolProp>
           </TransactionController>
           <hashTree>

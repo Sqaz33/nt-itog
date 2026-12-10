@@ -29,6 +29,9 @@ services:
     image: advantageonlineshopping/aos-main-app@sha256:555530855ceb258ae531154d33f05dd7fa0128cf3bd4fd13c9040bdf63b9c497
     ports: ['18080:8080', '127.0.0.1:9404:9404']
     mem_limit: 1536m
+    volumes:
+      - ../monitoring/tools/jmx_prometheus_javaagent-1.0.1.jar:/opt/metrics/jmx.jar:ro
+      - ../monitoring/jmx.yml:/opt/metrics/jmx.yml:ro
     environment:
       CATALINA_OPTS: '-Xms256m -Xmx1g -javaagent:/opt/metrics/jmx.jar=9404:/opt/metrics/jmx.yml -Xlog:gc*:file=/usr/local/tomcat/logs/gc.log:time,uptime,level,tags:filecount=3,filesize=10M'
     depends_on:
